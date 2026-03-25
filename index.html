@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAMPD Permits — Texas Permitting, Built for Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── BRAND TOKENS ─── */
+:root {
+  --navy:        #0F2443;
+  --navy-deep:   #0A1A33;
+  --navy-mid:    #162E52;
+  --navy-light:  #1E3A6A;
+  --orange:      #E85D1A;
+  --orange-dark: #C94E14;
+  --offwhite:    #F8FAFF;
+  --dark-text:   #1A202C;
+  --mid-grey:    #64748B;
+  --light-border:#E2E8F0;
+  --success:     #16A34A;
+  --success-bg:  rgba(22,163,74,0.1);
+  --success-bdr: rgba(22,163,74,0.25);
+  --white:       #FFFFFF;
+  --orange-bg:   rgba(232,93,26,0.1);
+  --orange-bdr:  rgba(232,93,26,0.25);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--dark-text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:68px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--navy);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-stamp{
+  width:36px;height:36px;
+  border:2px solid var(--orange);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  transform:rotate(-4deg);background:rgba(232,93,26,0.08);
+  position:relative;flex-shrink:0;
+}
+.logo-stamp::before{content:'';position:absolute;inset:3px;border:1px solid rgba(232,93,26,0.3);border-radius:1px}
+.logo-stamp span{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--orange)}
+.logo-text{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;letter-spacing:2px;color:var(--white)}
+.logo-text em{color:var(--orange);font-style:normal}
+
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.3px;transition:color .18s}
+.nav-links a:hover{color:var(--white)}
+.nav-btn{background:var(--orange)!important;color:var(--white)!important;padding:9px 22px;border-radius:5px;font-weight:600!important;font-size:13px!important;transition:background .18s!important}
+.nav-btn:hover{background:var(--orange-dark)!important}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;background:var(--navy);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;padding:0 5%;padding-top:68px;
+  position:relative;overflow:hidden;
+  gap:40px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 70% at 80% 50%, rgba(232,93,26,0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 10% 80%, rgba(30,58,110,0.5) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+.hero-left{position:relative;z-index:2;padding:60px 0}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,93,26,0.12);border:1px solid rgba(232,93,26,0.3);
+  border-radius:100px;padding:5px 14px;margin-bottom:28px;
+  animation:fadeUp .5s ease both;
+}
+.hero-eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+.hero-eyebrow span{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--orange)}
+
+.hero-h1{
+  font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.8rem);
+  font-weight:800;line-height:1.06;color:var(--white);
+  margin-bottom:24px;animation:fadeUp .5s .08s ease both;
+}
+.hero-h1 em{font-style:normal;color:var(--orange)}
+.hero-h1 .line-small{font-size:clamp(1.3rem,2.2vw,2rem);font-weight:600;color:rgba(255,255,255,0.55);display:block;margin-top:8px;letter-spacing:.5px}
+
+.hero-sub{
+  font-size:16px;font-weight:300;line-height:1.78;
+  color:rgba(255,255,255,0.65);max-width:480px;
+  margin-bottom:36px;animation:fadeUp .5s .16s ease both;
+}
+
+/* Two-track CTAs */
+.hero-tracks{
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-bottom:44px;animation:fadeUp .5s .24s ease both;
+}
+.track-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 24px;border-radius:6px;text-decoration:none;
+  font-size:14px;font-weight:600;transition:all .2s;
+}
+.track-primary{background:var(--orange);color:var(--white)}
+.track-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,93,26,0.3)}
+.track-secondary{background:rgba(255,255,255,0.08);color:var(--white);border:1px solid rgba(255,255,255,0.18)}
+.track-secondary:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.3)}
+.track-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;display:block;margin-bottom:2px}
+
+.hero-metrics{
+  display:flex;gap:0;
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding-top:36px;animation:fadeUp .5s .32s ease both;
+}
+.metric{padding:0 32px 0 0;margin:0 32px 0 0;border-right:1px solid rgba(255,255,255,0.1)}
+.metric:first-child{padding-left:0}
+.metric:last-child{border-right:none}
+.metric-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--white);line-height:1}
+.metric-val span{color:var(--orange)}
+.metric-lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.4);margin-top:5px}
+
+/* Hero right — platform mockup */
+.hero-right{position:relative;z-index:2;animation:fadeIn .8s .3s ease both}
+.platform-preview{
+  background:rgba(22,46,82,0.7);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px;backdrop-filter:blur(10px);
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.4);
+}
+.pp-bar{
+  background:rgba(15,36,67,0.9);
+  padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.pp-dots{display:flex;gap:6px}
+.pp-dot{width:10px;height:10px;border-radius:50%}
+.pp-title{font-size:11px;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:1px;text-transform:uppercase}
+.pp-body{padding:20px}
+.pp-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:7px;background:rgba(15,36,67,0.5);margin-bottom:8px;border:1px solid rgba(255,255,255,0.05)}
+.pp-row:last-child{margin-bottom:0}
+.pp-project{font-size:12px;font-weight:600;color:rgba(255,255,255,0.85)}
+.pp-county{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+.pp-status{display:flex;align-items:center;gap:6px}
+.pp-badge{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:100px}
+.badge-approved{background:var(--success-bg);border:1px solid var(--success-bdr);color:var(--success)}
+.badge-review{background:rgba(232,93,26,0.12);border:1px solid rgba(232,93,26,0.25);color:var(--orange)}
+.badge-filed{background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25);color:#818cf8}
+.pp-progress{margin-top:18px}
+.pp-progress-label{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pp-bar-wrap{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.pp-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--orange),#F08040)}
+.pp-footer-stat{display:flex;gap:14px;margin-top:18px}
+.pp-stat{background:rgba(15,36,67,0.6);border:1px solid rgba(255,255,255,0.06);border-radius:7px;padding:12px 16px;flex:1;text-align:center}
+.pp-stat-val{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white)}
+.pp-stat-val span{color:var(--orange)}
+.pp-stat-lbl{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:rgba(255,255,255,0.35);margin-top:3px}
+
+/* Floating tag */
+.hero-tag{
+  position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);
+  background:var(--orange);color:var(--white);
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:100px;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(232,93,26,0.4);
+}
+
+/* ─── TRUST BAR ─── */
+.trust-bar{
+  background:var(--navy-deep);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  padding:16px 5%;
+  display:flex;align-items:center;justify-content:space-around;gap:16px;flex-wrap:wrap;
+}
+.tb{display:flex;align-items:center;gap:9px}
+.tb-icon{width:30px;height:30px;border-radius:6px;background:rgba(232,93,26,0.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.tb-text{font-size:12px;font-weight:500;color:rgba(255,255,255,0.6)}
+
+/* ─── SECTION SHELL ─── */
+section{padding:96px 5%}
+.sh{max-width:1200px;margin:0 auto}
+.eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:'';display:block;width:24px;height:2px;background:var(--orange);flex-shrink:0}
+.eyebrow.center{justify-content:center}.eyebrow.center::before{display:none}
+.section-title{
+  font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3vw,2.8rem);
+  font-weight:800;line-height:1.12;margin-bottom:16px;color:var(--dark-text);
+}
+.section-title.light{color:var(--white)}
+.section-sub{
+  font-size:16px;font-weight:300;line-height:1.78;
+  color:var(--mid-grey);max-width:540px;
+}
+.section-sub.light{color:rgba(255,255,255,0.6)}
+
+/* ─── WHO WE SERVE ─── */
+#serve{background:var(--offwhite)}
+.serve-tracks{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.serve-track{
+  border-radius:14px;padding:40px;border:1.5px solid var(--light-border);
+  background:var(--white);position:relative;overflow:hidden;transition:all .3s;
+}
+.serve-track:hover{box-shadow:0 20px 60px rgba(15,36,67,0.1);transform:translateY(-4px);border-color:rgba(232,93,26,0.3)}
+.serve-track.enterprise{background:var(--navy);border-color:rgba(232,93,26,0.25)}
+.serve-track::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--light-border);transition:background .3s}
+.serve-track:hover::before,.serve-track.enterprise::before{background:linear-gradient(90deg,var(--orange),var(--orange-dark))}
+.track-icon{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:22px}
+.track-icon.orange{background:var(--orange-bg);border:1px solid var(--orange-bdr)}
+.track-icon.white{background:rgba(232,93,26,0.12);border:1px solid rgba(232,93,26,0.25)}
+.track-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 11px;border-radius:100px;margin-bottom:14px}
+.tag-standard{background:var(--orange-bg);border:1px solid var(--orange-bdr);color:var(--orange)}
+.tag-enterprise{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8)}
+.track-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:12px}
+.track-title.dark{color:var(--dark-text)}
+.track-title.light{color:var(--white)}
+.track-desc{font-size:14px;line-height:1.75;margin-bottom:24px}
+.track-desc.dark{color:var(--mid-grey)}
+.track-desc.light{color:rgba(255,255,255,0.6)}
+.track-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:28px}
+.track-features li{display:flex;align-items:center;gap:10px;font-size:13px}
+.tf-check{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.tf-check.green{background:var(--success-bg);border:1px solid var(--success-bdr);color:var(--success)}
+.tf-check.orange{background:var(--orange-bg);border:1px solid var(--orange-bdr);color:var(--orange)}
+.tf-label.dark{color:var(--dark-text)}
+.tf-label.light{color:rgba(255,255,255,0.8)}
+.track-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 24px;border-radius:6px;text-decoration:none;
+  font-size:14px;font-weight:600;transition:all .2s;
+}
+.cta-orange{background:var(--orange);color:var(--white)}
+.cta-orange:hover{background:var(--orange-dark);transform:translateY(-1px)}
+.cta-outline{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.3)}
+.cta-outline:hover{border-color:var(--orange);color:var(--orange)}
+
+/* ─── WHAT WE DO ─── */
+#what{background:var(--white)}
+.what-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start;margin-top:60px}
+.what-sticky{position:sticky;top:100px}
+
+.pillar-list{display:flex;flex-direction:column;gap:0}
+.pillar{
+  padding:20px 0;border-bottom:1px solid var(--light-border);
+  cursor:pointer;transition:all .2s;
+}
+.pillar:last-child{border-bottom:none}
+.pillar-header{display:flex;align-items:center;gap:14px}
+.pillar-dot{width:10px;height:10px;border-radius:50%;background:var(--light-border);flex-shrink:0;transition:background .2s}
+.pillar.active .pillar-dot{background:var(--orange)}
+.pillar-title-row{flex:1;display:flex;align-items:center;justify-content:space-between}
+.pillar-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--dark-text)}
+.pillar.active .pillar-name{color:var(--orange)}
+.pillar-chevron{font-size:13px;color:var(--mid-grey);transition:transform .2s}
+.pillar.active .pillar-chevron{transform:rotate(90deg);color:var(--orange)}
+.pillar-body{display:none;padding:12px 0 4px 24px}
+.pillar.active .pillar-body{display:block}
+.pillar-desc{font-size:14px;line-height:1.75;color:var(--mid-grey)}
+.pillar-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+
+.chip{border-radius:100px;font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px}
+.chip-navy{background:rgba(15,36,67,0.07);border:1px solid rgba(15,36,67,0.12);color:var(--navy)}
+.chip-green{background:var(--success-bg);border:1px solid var(--success-bdr);color:var(--success)}
+.chip-orange{background:var(--orange-bg);border:1px solid var(--orange-bdr);color:var(--orange)}
+.chip-grey{background:rgba(100,116,139,0.08);border:1px solid rgba(100,116,139,0.2);color:var(--mid-grey)}
+
+/* Service grid right side */
+.services-right{display:flex;flex-direction:column;gap:16px}
+.svc-card{
+  background:var(--offwhite);border:1.5px solid var(--light-border);
+  border-radius:12px;padding:24px 26px;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.svc-card::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--orange);transform:scaleY(0);transform-origin:top;transition:transform .25s;
+}
+.svc-card:hover{border-color:rgba(232,93,26,0.3);transform:translateX(4px);background:var(--white)}
+.svc-card:hover::after{transform:scaleY(1)}
+.svc-card.coming{opacity:.65}
+.svc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.svc-icon-name{display:flex;align-items:center;gap:12px}
+.svc-icon{width:36px;height:36px;border-radius:8px;background:var(--orange-bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.svc-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--dark-text)}
+.svc-status{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:100px;white-space:nowrap}
+.status-live{background:var(--success-bg);border:1px solid var(--success-bdr);color:var(--success)}
+.status-case{background:var(--orange-bg);border:1px solid var(--orange-bdr);color:var(--orange)}
+.status-soon{background:rgba(100,116,139,.08);border:1px solid rgba(100,116,139,.2);color:var(--mid-grey)}
+.svc-desc{font-size:13px;line-height:1.68;color:var(--mid-grey)}
+.svc-expand{margin-top:10px}
+.svc-expand-btn{
+  background:none;border:none;cursor:pointer;
+  font-size:12px;font-weight:600;color:var(--orange);
+  display:flex;align-items:center;gap:4px;padding:0;
+  transition:gap .15s;
+}
+.svc-expand-btn:hover{gap:7px}
+.svc-more{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--light-border)}
+.svc-more.open{display:block}
+.svc-more-text{font-size:12px;line-height:1.7;color:var(--mid-grey)}
+.svc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+
+/* ─── PROCESS ─── */
+#process{background:var(--offwhite)}
+.process-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:72px;align-items:start;margin-top:60px}
+.process-left{position:sticky;top:100px}
+
+.platform-card{
+  margin-top:28px;background:var(--navy);border-radius:12px;
+  padding:24px;border:1px solid rgba(232,93,26,0.2);
+}
+.pc-label{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.pc-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.pc-row:last-child{border-bottom:none}
+.pc-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0}
+.pc-text{font-size:13px;color:rgba(255,255,255,0.75)}
+
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--light-border)}
+.step:last-child{border-bottom:none}
+.step-col{display:flex;flex-direction:column;align-items:center}
+.step-num{
+  width:44px;height:44px;border-radius:50%;
+  border:2px solid var(--orange);background:var(--orange-bg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--orange);
+  flex-shrink:0;transition:all .25s;
+}
+.step:hover .step-num{background:var(--orange);color:var(--white)}
+.step-line{flex:1;width:1px;background:var(--light-border);margin-top:8px;min-height:20px}
+.step:last-child .step-line{display:none}
+.step-body{padding-top:8px}
+.step-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--dark-text);margin-bottom:8px}
+.step-desc{font-size:13px;line-height:1.72;color:var(--mid-grey)}
+.step-tag{display:inline-block;margin-top:10px;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);background:var(--orange-bg);border:1px solid var(--orange-bdr);border-radius:100px;padding:3px 10px}
+
+/* ─── WHY STAMPD ─── */
+#why{background:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:60px}
+.why-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wf{padding:22px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;background:rgba(22,46,82,0.5);transition:all .25s}
+.wf:hover{border-color:rgba(232,93,26,0.3);transform:translateY(-2px)}
+.wf-icon{font-size:20px;margin-bottom:10px}
+.wf-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--white);margin-bottom:6px}
+.wf-desc{font-size:12px;line-height:1.65;color:rgba(255,255,255,0.45)}
+
+.why-right{}
+.why-hero-stat{text-align:center;margin-bottom:20px}
+.stat-big{font-family:'Syne',sans-serif;font-size:80px;font-weight:800;color:var(--white);line-height:1}
+.stat-big span{color:var(--orange)}
+.stat-big-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;letter-spacing:.5px}
+
+.diff-card{background:rgba(22,46,82,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:28px;margin-bottom:16px}
+.diff-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin-bottom:16px}
+.diff-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.diff-col{display:flex;flex-direction:column;gap:7px}
+.diff-col-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.dcl-others{color:var(--mid-grey)}
+.dcl-stampd{color:var(--orange)}
+.diff-item{font-size:12px;display:flex;align-items:center;gap:6px}
+.diff-item.theirs{color:rgba(255,255,255,0.35)}
+.diff-item.ours{color:rgba(255,255,255,0.8)}
+.diff-x{font-size:11px;color:rgba(255,255,255,0.15)}
+.diff-check{font-size:10px;color:var(--orange)}
+.diff-divider{width:1px;background:rgba(255,255,255,0.08);align-self:stretch}
+
+.exp-bars{background:rgba(22,46,82,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:28px}
+.eb-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:18px}
+.eb-row{margin-bottom:14px}.eb-row:last-child{margin-bottom:0}
+.eb-meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.eb-name{font-size:12px;color:rgba(255,255,255,0.7)}
+.eb-yrs{font-size:11px;color:var(--orange)}
+.eb-track{height:4px;border-radius:2px;background:rgba(255,255,255,0.07);overflow:hidden}
+.eb-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--orange),#F08040)}
+
+/* ─── TEXAS COVERAGE ─── */
+#texas{background:var(--offwhite)}
+.texas-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:56px}
+.texas-numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.tx-num{background:var(--white);border:1.5px solid var(--light-border);border-radius:12px;padding:24px;text-align:center;transition:all .25s}
+.tx-num:hover{border-color:rgba(232,93,26,0.3);transform:translateY(-2px)}
+.tx-num-val{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--navy)}
+.tx-num-val span{color:var(--orange)}
+.tx-num-lbl{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mid-grey);margin-top:4px}
+
+.tx-visual{background:var(--navy);border-radius:16px;padding:40px;text-align:center}
+.tx-big{font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:var(--orange);line-height:1}
+.tx-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:24px}
+.city-grid{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:20px}
+.city-pill{background:rgba(232,93,26,0.1);border:1px solid rgba(232,93,26,0.2);color:rgba(255,255,255,0.75);border-radius:100px;font-size:11px;font-weight:500;padding:5px 13px}
+.tx-note{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.65}
+
+/* ─── SOCIAL PROOF ─── */
+#proof{background:var(--white)}
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:54px}
+.proof-card{background:var(--offwhite);border:1.5px solid var(--light-border);border-radius:12px;padding:32px;transition:all .25s}
+.proof-card:hover{box-shadow:0 12px 40px rgba(15,36,67,0.08);transform:translateY(-3px);border-color:rgba(232,93,26,0.2)}
+.proof-stars{color:var(--orange);font-size:12px;letter-spacing:2px;margin-bottom:12px}
+.proof-mark{font-size:34px;color:var(--orange);font-family:'Syne',sans-serif;font-weight:800;line-height:.8;margin-bottom:10px}
+.proof-text{font-size:14px;line-height:1.78;color:var(--mid-grey);font-style:italic;margin-bottom:20px}
+.proof-author{display:flex;align-items:center;gap:11px}
+.proof-av{width:38px;height:38px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--orange);flex-shrink:0}
+.proof-name{font-weight:600;font-size:13px;color:var(--dark-text)}
+.proof-role{font-size:11px;color:var(--mid-grey);margin-top:2px}
+.proof-tag{display:inline-block;margin-top:10px;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:100px}
+
+/* ─── FINAL CTA ─── */
+#cta{
+  background:var(--orange);padding:96px 5%;
+  text-align:center;position:relative;overflow:hidden;
+}
+#cta::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 0%, rgba(255,255,255,0.08),transparent 70%);
+  pointer-events:none;
+}
+.cta-wrap{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.cta-eyebrow{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:20px}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4vw,3.6rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:20px}
+.cta-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,0.8);line-height:1.75;max-width:480px;margin:0 auto 40px}
+.cta-form{display:flex;gap:10px;max-width:460px;margin:0 auto 36px}
+.cta-email{
+  flex:1;background:rgba(255,255,255,0.15);border:1.5px solid rgba(255,255,255,0.3);
+  border-radius:6px;padding:14px 18px;color:var(--white);
+  font-family:'Inter';font-size:14px;outline:none;transition:border .2s;
+}
+.cta-email::placeholder{color:rgba(255,255,255,0.5)}
+.cta-email:focus{border-color:var(--white)}
+.cta-submit{
+  background:var(--white);color:var(--orange);
+  padding:14px 26px;border-radius:6px;border:none;cursor:pointer;
+  font-family:'Syne';font-size:14px;font-weight:700;white-space:nowrap;
+  transition:all .2s;
+}
+.cta-submit:hover{background:var(--offwhite);transform:translateY(-1px)}
+.cta-tracks{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.cta-track-link{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.8);text-decoration:none;font-size:13px;transition:color .2s}
+.cta-track-link:hover{color:var(--white)}
+.ctl-icon{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--navy-deep);padding:56px 5% 28px;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.06);margin-bottom:24px}
+.footer-brand-desc{font-size:13px;line-height:1.72;color:rgba(255,255,255,0.38);margin-top:14px;max-width:240px}
+.footer-col-title{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color .18s}
+.footer-links a:hover{color:rgba(255,255,255,0.8)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.25)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:11px;color:rgba(255,255,255,0.25);text-decoration:none;transition:color .18s}
+.footer-legal a:hover{color:rgba(255,255,255,0.5)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1080px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .what-layout,.process-grid,.why-grid,.texas-layout{grid-template-columns:1fr;gap:48px}
+  .what-sticky,.process-left{position:static}
+  .serve-tracks{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .diff-vs{grid-template-columns:1fr auto 1fr}
+}
+@media(max-width:640px){
+  nav .nav-links li:not(:last-child){display:none}
+  .why-feats,.texas-numbers{grid-template-columns:1fr}
+  .cta-form{flex-direction:column}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-metrics{flex-wrap:wrap;gap:20px}
+  .metric{border-right:none;margin-right:0;padding-right:0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-stamp"><span>S</span></div>
+    <span class="logo-text">STAMP<em>D</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#serve">Who We Serve</a></li>
+    <li><a href="#what">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why STAMPD</a></li>
+    <li><a href="#cta" class="nav-btn">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow"><div class="hero-eyebrow-dot"></div><span>Texas Permitting, Built for Business</span></div>
+
+    <h1 class="hero-h1">
+      The Permit<br>
+      Platform<br>
+      <em>Texas Builders</em><br>
+      <span class="line-small">Actually Use.</span>
+    </h1>
+
+    <p class="hero-sub">
+      STAMPD is a complete permitting solution for manufactured homes and ADUs across all of Texas — combining expert expediters, in-house drafting, and a client-facing platform that gives you full visibility from filing to approval.
+    </p>
+
+    <!-- Two-track CTAs -->
+    <div class="hero-tracks">
+      <a href="#cta" class="track-btn track-primary">
+        <div>
+          <span class="track-label">For Business</span>
+          Partner with STAMPD →
+        </div>
+      </a>
+      <a href="#serve" class="track-btn track-secondary">
+        <div>
+          <span class="track-label">Homeowner?</span>
+          Start Your Permit →
+        </div>
+      </a>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric">
+        <div class="metric-val">15<span>+</span></div>
+        <div class="metric-lbl">Years Experience</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">254</div>
+        <div class="metric-lbl">TX Counties</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">2<span>–4</span></div>
+        <div class="metric-lbl">Week Avg. Turnaround</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Platform preview mockup -->
+  <div class="hero-right">
+    <div class="platform-preview" style="position:relative">
+      <div class="pp-bar">
+        <div class="pp-dots">
+          <div class="pp-dot" style="background:#ff5f57"></div>
+          <div class="pp-dot" style="background:#ffbd2e"></div>
+          <div class="pp-dot" style="background:#28c840"></div>
+        </div>
+        <div class="pp-title">STAMPD Client Portal</div>
+        <div style="width:48px"></div>
+      </div>
+      <div class="pp-body">
+        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:12px">Active Projects</div>
+        <div class="pp-row">
+          <div><div class="pp-project">ADU-2025-8821</div><div class="pp-county">Travis County · Manufactured Home</div></div>
+          <div class="pp-status"><span class="pp-badge badge-approved">✓ Approved</span></div>
+        </div>
+        <div class="pp-row">
+          <div><div class="pp-project">MH-2025-4417</div><div class="pp-county">Harris County · ADU Permit</div></div>
+          <div class="pp-status"><span class="pp-badge badge-review">In Review</span></div>
+        </div>
+        <div class="pp-row">
+          <div><div class="pp-project">EL-2025-3302</div><div class="pp-county">Bexar County · Electrical</div></div>
+          <div class="pp-status"><span class="pp-badge badge-filed">Filed</span></div>
+        </div>
+        <div class="pp-row">
+          <div><div class="pp-project">MH-2025-5991</div><div class="pp-county">Tarrant County · Manufactured Home</div></div>
+          <div class="pp-status"><span class="pp-badge badge-approved">✓ Approved</span></div>
+        </div>
+        <div class="pp-progress">
+          <div class="pp-progress-label">Monthly Pipeline — 12 permits active</div>
+          <div class="pp-bar-wrap"><div class="pp-bar-fill" style="width:73%"></div></div>
+        </div>
+        <div class="pp-footer-stat">
+          <div class="pp-stat"><div class="pp-stat-val">18<span>d</span></div><div class="pp-stat-lbl">Avg. Approval</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">96<span>%</span></div><div class="pp-stat-lbl">First-Pass Rate</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">0</div><div class="pp-stat-lbl">Resubmits</div></div>
+        </div>
+      </div>
+      <div class="hero-tag">Live Client Dashboard</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="tb"><div class="tb-icon">🏛️</div><span class="tb-text">15+ Years — Architects, Builders & Expediters</span></div>
+  <div class="tb"><div class="tb-icon">🏠</div><span class="tb-text">Manufactured Home Specialists</span></div>
+  <div class="tb"><div class="tb-icon">🏡</div><span class="tb-text">ADU Experts</span></div>
+  <div class="tb"><div class="tb-icon">📐</div><span class="tb-text">In-House STAMPD Drafting</span></div>
+  <div class="tb"><div class="tb-icon">🖥️</div><span class="tb-text">Client-Facing Platform</span></div>
+  <div class="tb"><div class="tb-icon">🗺️</div><span class="tb-text">All 254 Texas Counties</span></div>
+</div>
+
+<!-- WHO WE SERVE -->
+<section id="serve">
+<div class="sh">
+  <div class="eyebrow">Who We Serve</div>
+  <h2 class="section-title">One Platform.<br>Every Scale.</h2>
+  <p class="section-sub">From a homeowner's first ADU to a manufacturer's statewide rollout — STAMPD has a solution built for your volume.</p>
+
+  <div class="serve-tracks">
+    <!-- Homeowner / small -->
+    <div class="serve-track">
+      <div class="track-icon orange">🏠</div>
+      <span class="track-tag tag-standard">Homeowners & Small Contractors</span>
+      <div class="track-title dark">Your First Permit.<br>Done Right.</div>
+      <p class="track-desc dark">Whether it's a manufactured home installation or an ADU on your property, we handle every step — from site plans to final approval. No experience needed.</p>
+      <ul class="track-features">
+        <li><div class="tf-check green">✓</div><span class="tf-label dark">Manufactured home & ADU permits</span></li>
+        <li><div class="tf-check green">✓</div><span class="tf-label dark">Plumbing, electrical, HVAC & solar</span></li>
+        <li><div class="tf-check green">✓</div><span class="tf-label dark">In-house site plans & drawings</span></li>
+        <li><div class="tf-check green">✓</div><span class="tf-label dark">Transparent fixed-fee pricing</span></li>
+        <li><div class="tf-check green">✓</div><span class="tf-label dark">Client portal — track your permit live</span></li>
+      </ul>
+      <a href="#cta" class="track-cta cta-orange">Get a Quote →</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="serve-track enterprise">
+      <div class="track-icon white">🏢</div>
+      <span class="track-tag tag-enterprise">Business & Enterprise</span>
+      <div class="track-title light">Built for Volume.<br>Designed for Scale.</div>
+      <p class="track-desc light">Contractors, MH dealers, franchisors, and developers need a permit partner who matches their pace. STAMPD delivers volume pricing, portfolio dashboards, and a dedicated team that works as an extension of your operations.</p>
+      <ul class="track-features">
+        <li><div class="tf-check orange">✓</div><span class="tf-label light">Volume pricing — small to enterprise</span></li>
+        <li><div class="tf-check orange">✓</div><span class="tf-label light">Multi-project portfolio dashboard</span></li>
+        <li><div class="tf-check orange">✓</div><span class="tf-label light">Dedicated account team & project managers</span></li>
+        <li><div class="tf-check orange">✓</div><span class="tf-label light">Priority processing & SLA agreements</span></li>
+        <li><div class="tf-check orange">✓</div><span class="tf-label light">Franchisor & manufacturer programs</span></li>
+      </ul>
+      <a href="#cta" class="track-cta cta-outline">Explore Partnership →</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WHAT WE DO -->
+<section id="what">
+<div class="sh">
+  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start" class="what-layout">
+    <div class="what-sticky">
+      <div class="eyebrow">What We Do</div>
+      <h2 class="section-title">A Complete<br>Permitting Solution.</h2>
+      <p class="section-sub" style="margin-bottom:28px">Not just filing — everything from the first drawing to the final stamp. STAMPD's in-house team covers every layer so your project never stalls waiting on a third party.</p>
+      <a href="#cta" class="track-cta cta-orange" style="display:inline-flex">Start Your Project →</a>
+
+      <!-- Accordion pillars -->
+      <div class="pillar-list" style="margin-top:32px">
+        <div class="pillar active" onclick="togglePillar(this)">
+          <div class="pillar-header">
+            <div class="pillar-dot"></div>
+            <div class="pillar-title-row">
+              <div class="pillar-name">Permit Expediting</div>
+              <span class="pillar-chevron">›</span>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <p class="pillar-desc">Full application lifecycle management. We prepare, submit, and actively follow up with every relevant Texas authority — TDHCA, city offices, county building departments.</p>
+            <div class="pillar-chips">
+              <span class="chip chip-navy">MH Permits</span>
+              <span class="chip chip-navy">ADU Permits</span>
+              <span class="chip chip-navy">MEP Permits</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar" onclick="togglePillar(this)">
+          <div class="pillar-header">
+            <div class="pillar-dot"></div>
+            <div class="pillar-title-row">
+              <div class="pillar-name">STAMPD Drafting</div>
+              <span class="pillar-chevron">›</span>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <p class="pillar-desc">Our in-house drafting arm produces permit-ready site plans, as-builts, floor plans, and foundation diagrams — compliant with your jurisdiction from day one.</p>
+            <div class="pillar-chips">
+              <span class="chip chip-navy">Site Plans</span>
+              <span class="chip chip-navy">As-Builts</span>
+              <span class="chip chip-navy">Foundation Plans</span>
+            </div>
+          </div>
+        </div>
+        <div class="pillar" onclick="togglePillar(this)">
+          <div class="pillar-header">
+            <div class="pillar-dot"></div>
+            <div class="pillar-title-row">
+              <div class="pillar-name">Client Platform</div>
+              <span class="pillar-chevron">›</span>
+            </div>
+          </div>
+          <div class="pillar-body">
+            <p class="pillar-desc">A purpose-built portal with real-time project tracking, document checklists, milestone visibility, and direct messaging with your project manager.</p>
+            <div class="pillar-chips">
+              <span class="chip chip-navy">Live Dashboard</span>
+              <span class="chip chip-navy">Checklists</span>
+              <span class="chip chip-navy">Doc Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services list -->
+    <div class="services-right">
+
+      <div class="svc-card">
+        <div class="svc-top">
+          <div class="svc-icon-name">
+            <div class="svc-icon">🏠</div>
+            <div class="svc-name">Manufactured Home Permits</div>
+          </div>
+          <span class="svc-status status-live">● Live</span>
+        </div>
+        <p class="svc-desc">Texas's #1 most complex residential permit category. We handle TDHCA filings, HUD compliance, foundation certificates, installation permits, and Statement of Ownership filings — statewide.</p>
+        <div class="svc-expand">
+          <button class="svc-expand-btn" onclick="toggleMore(this)">Read more ›</button>
+          <div class="svc-more">
+            <p class="svc-more-text">Manufactured home permitting in Texas involves multiple overlapping authorities — TDHCA for title and installation, local county or city for site development, and often utility providers for hookup permits. STAMPD manages all of this in a single coordinated workflow. We also handle real property conversions (title elimination), Statement of Ownership and Location filings, and foundation engineering coordination.</p>
+            <div class="svc-tags">
+              <span class="chip chip-orange">TDHCA Filing</span>
+              <span class="chip chip-orange">Foundation Cert</span>
+              <span class="chip chip-orange">SOL Documentation</span>
+              <span class="chip chip-orange">Real Property Conversion</span>
+              <span class="chip chip-orange">HUD Compliance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-top">
+          <div class="svc-icon-name">
+            <div class="svc-icon">🏡</div>
+            <div class="svc-name">ADU Permits</div>
+          </div>
+          <span class="svc-status status-live">● Live</span>
+        </div>
+        <p class="svc-desc">Accessory Dwelling Units — detached, attached, or garage conversions. Zoning review, setback compliance, site plans, and local authority approvals handled end-to-end.</p>
+        <div class="svc-expand">
+          <button class="svc-expand-btn" onclick="toggleMore(this)">Read more ›</button>
+          <div class="svc-more">
+            <p class="svc-more-text">ADU permits in Texas vary significantly by municipality. STAMPD navigates these rules for you — from ETJ (Extra Territorial Jurisdiction) considerations to HOA coordination. Our drafting team prepares all required drawings so your application is complete on first submittal, minimising revision requests from the building department.</p>
+            <div class="svc-tags">
+              <span class="chip chip-orange">Zoning Review</span>
+              <span class="chip chip-orange">Setback Plans</span>
+              <span class="chip chip-orange">ETJ Navigation</span>
+              <span class="chip chip-orange">Local Authority</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-top">
+          <div class="svc-icon-name">
+            <div class="svc-icon">⚡</div>
+            <div class="svc-name">Electrical, Plumbing & HVAC Permits</div>
+          </div>
+          <span class="svc-status status-live">● Live</span>
+        </div>
+        <p class="svc-desc">MEP permit filing for new construction and replacement work — electrical panels, re-pipes, HVAC systems, and more. Coordinated directly with your licensed trades.</p>
+        <div class="svc-expand">
+          <button class="svc-expand-btn" onclick="toggleMore(this)">Read more ›</button>
+          <div class="svc-more">
+            <p class="svc-more-text">We file electrical, plumbing, and mechanical permits across all Texas jurisdictions. This includes new construction, system replacements, EV charger installations, ductwork modifications, septic connections, and re-pipes. Our team coordinates with your licensed contractors to ensure applications match the scope of work exactly.</p>
+            <div class="svc-tags">
+              <span class="chip chip-orange">Electrical</span>
+              <span class="chip chip-orange">Plumbing</span>
+              <span class="chip chip-orange">HVAC / Mechanical</span>
+              <span class="chip chip-orange">EV Chargers</span>
+              <span class="chip chip-orange">Septic Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-top">
+          <div class="svc-icon-name">
+            <div class="svc-icon">☀️</div>
+            <div class="svc-name">Solar Permits</div>
+          </div>
+          <span class="svc-status status-live">● Live</span>
+        </div>
+        <p class="svc-desc">Residential and commercial solar installation permits — structural, electrical, and grid interconnection paperwork handled as a single package.</p>
+        <div class="svc-expand">
+          <button class="svc-expand-btn" onclick="toggleMore(this)">Read more ›</button>
+          <div class="svc-more">
+            <p class="svc-more-text">Solar permits in Texas require coordination between structural approval, electrical permits, and utility interconnection agreements. STAMPD manages this as one coordinated filing — reducing the back-and-forth between installers, utilities, and building departments that typically delays solar projects by weeks.</p>
+            <div class="svc-tags">
+              <span class="chip chip-orange">Residential Solar</span>
+              <span class="chip chip-orange">Commercial Solar</span>
+              <span class="chip chip-orange">Grid Interconnect</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-top">
+          <div class="svc-icon-name">
+            <div class="svc-icon">🗺️</div>
+            <div class="svc-name">Zoning Variances</div>
+          </div>
+          <span class="svc-status status-case">Case by Case</span>
+        </div>
+        <p class="svc-desc">When standard permitting isn't straightforward, we pursue zoning variances and exceptions — assessing each case individually to find the best path forward.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="svc-card coming">
+          <div class="svc-top">
+            <div class="svc-icon-name">
+              <div class="svc-icon" style="background:rgba(100,116,139,.08)">📝</div>
+              <div class="svc-name">Engineering Letters</div>
+            </div>
+            <span class="svc-status status-soon">Coming Soon</span>
+          </div>
+          <p class="svc-desc" style="font-size:12px">Structural and engineering letters for foundation compliance and load calculations.</p>
+        </div>
+        <div class="svc-card coming">
+          <div class="svc-top">
+            <div class="svc-icon-name">
+              <div class="svc-icon" style="background:rgba(100,116,139,.08)">🔍</div>
+              <div class="svc-name">Inspections</div>
+            </div>
+            <span class="svc-status status-soon">Coming Soon</span>
+          </div>
+          <p class="svc-desc" style="font-size:12px">Full inspection coordination and scheduling — clearing every checkpoint seamlessly.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+<div class="sh">
+  <div class="process-grid">
+    <div class="process-left">
+      <div class="eyebrow">How It Works</div>
+      <h2 class="section-title">From Quote<br>to Approved.</h2>
+      <p class="section-sub" style="margin-bottom:28px">Five steps. One platform. Complete visibility throughout.</p>
+      <a href="#cta" class="track-cta cta-orange" style="display:inline-flex">Start Your Project →</a>
+
+      <div class="platform-card">
+        <div class="pc-label">Your Client Portal Includes</div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Live project status dashboard</div></div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Tailored document checklist per permit type</div></div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Secure document uploads & version control</div></div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Dedicated project manager assigned</div></div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Full milestone & timeline tracking</div></div>
+        <div class="pc-row"><div class="pc-dot"></div><div class="pc-text">Direct messaging with your team</div></div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-col"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Free Consultation & Quote</div>
+          <p class="step-desc">Tell us your property, project type, and Texas county. We assess requirements, identify any red flags upfront, and send you a clear itemised quote — no obligation.</p>
+          <span class="step-tag">Same-day response</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-col"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Platform Onboarding & Checklist</div>
+          <p class="step-desc">You get access to your client portal and are assigned a dedicated project manager. A tailored checklist is generated for your specific permit type and jurisdiction — so you know exactly what's needed and nothing gets missed.</p>
+          <span class="step-tag">Within 24 hours</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-col"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Drafting & Document Preparation</div>
+          <p class="step-desc">Our team — including the STAMPD Drafting arm — prepares site plans, drawings, and all supporting documents to the exact standards of your county or municipality. No third-party delays.</p>
+          <span class="step-tag">3–7 business days</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-col"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Filing & Active Follow-Up</div>
+          <p class="step-desc">We submit to the relevant authority and actively follow up. Your portal updates in real time — no chasing, no wondering where things stand.</p>
+          <span class="step-tag">Active monitoring</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-col"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Approved & Ready to Build</div>
+          <p class="step-desc">Your approved permit is delivered through the platform with all documentation. We brief you on next steps — inspection scheduling, contractor timelines, or any final sign-offs.</p>
+          <span class="step-tag">Project complete ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- WHY STAMPD -->
+<section id="why">
+<div class="sh">
+  <div class="why-grid">
+    <div>
+      <div class="eyebrow" style="color:var(--orange)">Why STAMPD</div>
+      <div class="eyebrow::before" style="background:var(--orange)"></div>
+      <h2 class="section-title light">Not a Filing Service.<br>A Platform Built<br>on Real Experience.</h2>
+      <p class="section-sub light" style="margin-bottom:36px">Our team came from architecture, construction, and permit expediting — not admin. We know what delays cost, what authorities need, and how to move faster than anyone else in Texas.</p>
+      <div class="why-feats">
+        <div class="wf"><div class="wf-icon">📐</div><div class="wf-title">Architects on Staff</div><p class="wf-desc">We read drawings, produce compliant plans, and understand construction from the inside.</p></div>
+        <div class="wf"><div class="wf-icon">🏗️</div><div class="wf-title">Former Builders</div><p class="wf-desc">We understand timelines, contractor pressure, and what every day of delay actually costs.</p></div>
+        <div class="wf"><div class="wf-icon">🗺️</div><div class="wf-title">Texas Specialists</div><p class="wf-desc">254 counties. One state. Deeper local knowledge than any national platform.</p></div>
+        <div class="wf"><div class="wf-icon">🖥️</div><div class="wf-title">Platform-Driven</div><p class="wf-desc">Purpose-built client portal replaces email chains and spreadsheet tracking.</p></div>
+        <div class="wf"><div class="wf-icon">📉</div><div class="wf-title">Reduces Overhead</div><p class="wf-desc">Less admin, fewer resubmissions, faster approvals. Direct ROI for every project.</p></div>
+        <div class="wf"><div class="wf-icon">🛡️</div><div class="wf-title">Fixed, Transparent Pricing</div><p class="wf-desc">No hidden fees. You know the cost before we start, and it doesn't change.</p></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Competitor comparison -->
+      <div class="diff-card">
+        <div class="diff-title">How STAMPD Compares</div>
+        <div class="diff-vs">
+          <div class="diff-col">
+            <div class="diff-col-label dcl-others">Others</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> National generalist</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> No MH expertise</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> No ADU depth</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> No in-house drafting</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> No client platform</div>
+            <div class="diff-item theirs"><span class="diff-x">✗</span> Min. 250 permits</div>
+          </div>
+          <div class="diff-divider"></div>
+          <div class="diff-col">
+            <div class="diff-col-label dcl-stampd">STAMPD</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> Texas specialist</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> MH leaders in TX</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> ADU end-to-end</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> In-house drafting</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> Full client portal</div>
+            <div class="diff-item ours"><span class="diff-check">✓</span> Any volume welcome</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience bars -->
+      <div class="exp-bars">
+        <div class="eb-label">Team Background</div>
+        <div class="eb-row">
+          <div class="eb-meta"><span class="eb-name">Architecture & Design</span><span class="eb-yrs">15+ yrs</span></div>
+          <div class="eb-track"><div class="eb-fill" style="width:90%"></div></div>
+        </div>
+        <div class="eb-row">
+          <div class="eb-meta"><span class="eb-name">Construction & Building</span><span class="eb-yrs">15+ yrs</span></div>
+          <div class="eb-track"><div class="eb-fill" style="width:85%"></div></div>
+        </div>
+        <div class="eb-row">
+          <div class="eb-meta"><span class="eb-name">Permit Expediting — US</span><span class="eb-yrs">Multi-state</span></div>
+          <div class="eb-track"><div class="eb-fill" style="width:78%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- TEXAS COVERAGE -->
+<section id="texas">
+<div class="sh">
+  <div class="texas-layout">
+    <div>
+      <div class="eyebrow">Coverage</div>
+      <h2 class="section-title">All of Texas.<br>No Exceptions.</h2>
+      <p class="section-sub" style="margin-bottom:32px">From Houston suburbs to West Texas counties that most permit services have never heard of — STAMPD operates across every jurisdiction in the state.</p>
+      <div class="texas-numbers">
+        <div class="tx-num"><div class="tx-num-val">254</div><div class="tx-num-lbl">TX Counties</div></div>
+        <div class="tx-num"><div class="tx-num-val">100<span>%</span></div><div class="tx-num-lbl">State Coverage</div></div>
+        <div class="tx-num"><div class="tx-num-val">2<span>–4</span></div><div class="tx-num-lbl">Week Avg. Approval</div></div>
+        <div class="tx-num"><div class="tx-num-val">96<span>%</span></div><div class="tx-num-lbl">First-Pass Rate</div></div>
+      </div>
+    </div>
+    <div class="tx-visual">
+      <div class="tx-big">TX</div>
+      <div class="tx-sub">Every county. Every jurisdiction.</div>
+      <div class="city-grid">
+        <span class="city-pill">Houston</span>
+        <span class="city-pill">Austin</span>
+        <span class="city-pill">Dallas</span>
+        <span class="city-pill">San Antonio</span>
+        <span class="city-pill">Fort Worth</span>
+        <span class="city-pill">El Paso</span>
+        <span class="city-pill">Lubbock</span>
+        <span class="city-pill">Midland</span>
+        <span class="city-pill">Corpus Christi</span>
+        <span class="city-pill">Waco</span>
+        <span class="city-pill">Amarillo</span>
+        <span class="city-pill">+ All Rural Counties</span>
+      </div>
+      <p class="tx-note">Metro municipalities, ETJ zones, unincorporated rural land — if it's in Texas and needs a permit, we can file it.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="proof">
+<div class="sh">
+  <div class="eyebrow">Client Stories</div>
+  <h2 class="section-title">Real Projects.<br>Real Results.</h2>
+
+  <div class="proof-grid">
+    <div class="proof-card">
+      <div class="proof-stars">★★★★★</div>
+      <div class="proof-mark">"</div>
+      <p class="proof-text">STAMPD took what felt like a six-month nightmare and sorted it in under three weeks. The client portal alone saved us hours of back-and-forth. Our crew broke ground on time for the first time in years.</p>
+      <div class="proof-author">
+        <div class="proof-av">RJ</div>
+        <div>
+          <div class="proof-name">Robert J.</div>
+          <div class="proof-role">General Contractor · Bastrop County</div>
+        </div>
+      </div>
+      <span class="proof-tag chip-navy chip" style="margin-top:14px">Contractor</span>
+    </div>
+    <div class="proof-card">
+      <div class="proof-stars">★★★★★</div>
+      <div class="proof-mark">"</div>
+      <p class="proof-text">As a manufactured home dealer, permit delays were killing our close rates. STAMPD became our permitting partner and changed everything — volume pricing, dedicated contact, fast turnaround. Exactly what we needed.</p>
+      <div class="proof-author">
+        <div class="proof-av">MT</div>
+        <div>
+          <div class="proof-name">Maria T.</div>
+          <div class="proof-role">MH Dealer Principal · San Antonio</div>
+        </div>
+      </div>
+      <span class="proof-tag chip-orange chip" style="margin-top:14px">MH Dealer</span>
+    </div>
+    <div class="proof-card">
+      <div class="proof-stars">★★★★★</div>
+      <div class="proof-mark">"</div>
+      <p class="proof-text">I'd spent four months trying to push through my ADU permit myself. STAMPD took over, prepared all the drawings through their drafting team, and had approval in under three weeks. Should have called them first.</p>
+      <div class="proof-author">
+        <div class="proof-av">DW</div>
+        <div>
+          <div class="proof-name">David W.</div>
+          <div class="proof-role">Homeowner · Travis County</div>
+        </div>
+      </div>
+      <span class="proof-tag chip-green chip" style="margin-top:14px">Homeowner</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="cta-wrap">
+    <div class="cta-eyebrow">Ready to Move Forward?</div>
+    <h2 class="cta-title">Get Your Quote Today.</h2>
+    <p class="cta-sub">One project or a full pipeline — tell us what you're building and we'll come back to you within one business day with a clear assessment and fixed-fee quote.</p>
+
+    <form class="cta-form" onsubmit="return false">
+      <input type="email" class="cta-email" placeholder="Your email address">
+      <button type="submit" class="cta-submit">Get Your Quote →</button>
+    </form>
+
+    <div class="cta-tracks">
+      <a href="#" class="cta-track-link"><div class="ctl-icon">📞</div><span>Phone — coming soon</span></a>
+      <a href="#" class="cta-track-link"><div class="ctl-icon">✉️</div><span>Email — coming soon</span></a>
+      <a href="#" class="cta-track-link"><div class="ctl-icon">💬</div><span>Live Chat</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="logo" style="text-decoration:none;display:inline-flex">
+        <div class="logo-stamp"><span>S</span></div>
+        <span class="logo-text">STAMP<em>D</em></span>
+      </a>
+      <p class="footer-brand-desc">Texas permitting, built for business. Manufactured homes, ADUs, and beyond — across all 254 Texas counties. Backed by 15+ years as architects, builders, and permit expediters.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Manufactured Home Permits</a></li>
+        <li><a href="#">ADU Permits</a></li>
+        <li><a href="#">Electrical Permits</a></li>
+        <li><a href="#">Plumbing Permits</a></li>
+        <li><a href="#">HVAC Permits</a></li>
+        <li><a href="#">Solar Permits</a></li>
+        <li><a href="#">Zoning Variances</a></li>
+        <li><a href="#">STAMPD Drafting</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About STAMPD</a></li>
+        <li><a href="#">Client Platform</a></li>
+        <li><a href="#">B2B & Enterprise</a></li>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Client Reviews</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">Phone — coming soon</a></li>
+        <li><a href="#">Email — coming soon</a></li>
+        <li><a href="#">Texas, USA</a></li>
+      </ul>
+      <div style="margin-top:18px;display:flex;gap:8px">
+        <a href="#" style="width:30px;height:30px;border:1px solid rgba(232,93,26,0.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='#E85D1A';this.style.color='#E85D1A'" onmouseout="this.style.borderColor='rgba(232,93,26,0.25)';this.style.color='rgba(255,255,255,0.35)'">f</a>
+        <a href="#" style="width:30px;height:30px;border:1px solid rgba(232,93,26,0.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,0.35);text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='#E85D1A';this.style.color='#E85D1A'" onmouseout="this.style.borderColor='rgba(232,93,26,0.25)';this.style.color='rgba(255,255,255,0.35)'">in</a>
+        <a href="#" style="width:30px;height:30px;border:1px solid rgba(232,93,26,0.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(255,255,255,0.35);text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='#E85D1A';this.style.color='#E85D1A'" onmouseout="this.style.borderColor='rgba(232,93,26,0.25)';this.style.color='rgba(255,255,255,0.35)'">ig</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 STAMPD Permits LLC. All rights reserved. Texas Permitting Partner.</div>
+    <div class="footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Sitemap</a></div>
+  </div>
+</footer>
+
+<script>
+function togglePillar(el) {
+  document.querySelectorAll('.pillar').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleMore(btn) {
+  const more = btn.nextElementSibling;
+  const isOpen = more.classList.contains('open');
+  more.classList.toggle('open');
+  btn.textContent = isOpen ? 'Read more ›' : 'Read less ‹';
+}
+</script>
+</body>
+</html>
